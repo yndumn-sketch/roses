@@ -69,11 +69,11 @@
 <canvas id="petals"></canvas>
 <div id="errBox" class="err"></div>
 
-<div class="hint"> -From meymey ♥
+<div class="hint">-From meymey ♥</div>
 
 <aside id="noteCard" class="note-card" aria-label="Little note">
   <div class="note-top">
-    <span class="note-title">I love you </span>
+    <span class="note-title">I love you</span>
     <button id="noteClose" class="note-close" type="button" aria-label="Hide note">×</button>
   </div>
   <textarea id="noteInput" class="note-text" maxlength="180">Always yours, in every bloom.</textarea>
@@ -108,18 +108,18 @@ if (!gl) { showErr('WebGL unavailable'); throw new Error('WebGL unavailable'); }
 
 const PALETTES = {
   roseQuad: {
-    crimson: [0.98, 0.10, 0.24], // vibrant red
-    pink: [1.00, 0.42, 0.72],    // rose pink
-    pale: [1.00, 0.94, 0.30],    // luminous yellow
-    deep: [0.34, 0.06, 0.48],    // deep violet
-    nectar: [1.00, 0.90, 0.22],  // warm yellow nectar
-    backPink: [0.68, 0.24, 0.88],// violet-pink back
+    crimson: [0.98, 0.10, 0.24],
+    pink: [1.00, 0.42, 0.72],
+    pale: [1.00, 0.94, 0.30],
+    deep: [0.34, 0.06, 0.48],
+    nectar: [1.00, 0.90, 0.22],
+    backPink: [0.68, 0.24, 0.88],
     backGreen: [0.85, 0.72, 0.16],
     leafD: [0.07, 0.28, 0.18], leafL: [0.30, 0.78, 0.48],
     wiltY: [0.72, 0.58, 0.26], wiltP: [0.48, 0.22, 0.32],
-    washA: [0.98, 0.18, 0.38],   // red
-    washB: [0.68, 0.28, 0.96],   // violet
-    washC: [1.00, 0.92, 0.28]    // yellow
+    washA: [0.98, 0.18, 0.38],
+    washB: [0.68, 0.28, 0.96],
+    washC: [1.00, 0.92, 0.28]
   },
   berry: {
     crimson: [0.94, 0.10, 0.58], pink: [0.68, 0.28, 1.00], pale: [0.62, 0.96, 1.00],
@@ -553,6 +553,7 @@ function resize() {
 addEventListener('resize', resize); resize();
 
 function applyPalette(key) {
+  if (!PALETTES[key]) return;
   activePalKey = key;
   const C0 = PALETTES[key];
   for (let i = 0; i < META.length; i++) {
@@ -679,6 +680,8 @@ function spawnBurst(x, y, count = 28) {
   }
 }
 
+let paused = false, t = 0, growT = 0.45, last = performance.now();
+
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
 addEventListener('pointermove', e => { mouse.tx = e.clientX / W * 2 - 1; mouse.ty = e.clientY / H * 2 - 1; });
 cv.addEventListener('pointerdown', e => spawnBurst(e.clientX, e.clientY, 32));
@@ -698,7 +701,6 @@ document.querySelectorAll('.swatch').forEach(btn => {
   });
 });
 
-let paused = false, t = 0, growT = 0.45, last = performance.now();
 addEventListener('keydown', e => {
   if (document.activeElement === document.getElementById('noteInput')) return;
   if (e.key === ' ') { paused = !paused; e.preventDefault(); }
